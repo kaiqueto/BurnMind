@@ -1,11 +1,12 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, inject } from '@angular/core';
 import { User } from '../../shared/models/burnoutmind.models';
+import { AuthService } from './auth.service';
 
-/**
- * Usuário atual.
- * [PENDENTE] Autenticação não definida: por enquanto usa o usuário "Ana" do wireframe.
- */
+const GUEST: User = { id: 'guest', name: 'Visitante' };
+
+/** Usuário atual (conta logada, ou "Visitante" quando ninguém entrou). */
 @Injectable({ providedIn: 'root' })
 export class UserService {
-  readonly user = signal<User>({ id: 'demo', name: 'Ana' });
+  private readonly auth = inject(AuthService);
+  readonly user = computed<User>(() => this.auth.user() ?? GUEST);
 }

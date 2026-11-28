@@ -4,6 +4,8 @@ import { provideRouter } from '@angular/router';
 import axe from 'axe-core';
 import { ConsentService } from './core/services/consent.service';
 import { AboutPageComponent } from './features/about/about-page.component';
+import { LoginPageComponent } from './features/auth/login-page.component';
+import { RegisterPageComponent } from './features/auth/register-page.component';
 import { CalendarPageComponent } from './features/calendar/calendar-page.component';
 import { CheckInPageComponent } from './features/check-in/check-in-page.component';
 import { CheckInRepository, LocalStorageCheckInRepository } from './features/check-in/services/check-in.repository';
@@ -15,7 +17,9 @@ import { TopicDetailModalComponent } from './features/education-library/componen
 import { EducationLibraryPageComponent } from './features/education-library/education-library-page.component';
 import { HomePageComponent } from './features/home/home-page.component';
 import { InsightsPageComponent } from './features/insights/insights-page.component';
+import { MyDataPageComponent } from './features/my-data/my-data-page.component';
 import { NearbyCarePageComponent } from './features/nearby-care/nearby-care-page.component';
+import { PrivacyPageComponent } from './features/privacy/privacy-page.component';
 import { ProfileDetailModalComponent } from './features/profiles/components/profile-detail-modal/profile-detail-modal.component';
 import { ProfilesPageComponent } from './features/profiles/profiles-page.component';
 import { QuestionStepPageComponent } from './features/questionnaire/question-step-page.component';
@@ -31,6 +35,7 @@ import { AppShellComponent } from './layout/components/app-shell/app-shell.compo
  */
 async function audit(component: Type<unknown>, inputs: Record<string, unknown> = {}, seed?: () => Promise<void> | void) {
   localStorage.clear();
+  sessionStorage.clear();
   TestBed.configureTestingModule({
     imports: [component],
     providers: [
@@ -81,6 +86,10 @@ describe('Acessibilidade (axe-core)', () => {
     ['Doenças · modal', TopicDetailModalComponent, { slug: 'burnout' }],
     ['Chat', ChatPageComponent],
     ['Assistência próxima', NearbyCarePageComponent],
+    ['Entrar', LoginPageComponent],
+    ['Criar conta', RegisterPageComponent],
+    ['Política de Privacidade', PrivacyPageComponent],
+    ['Meus dados', MyDataPageComponent],
     ['Shell (header e rodapé)', AppShellComponent],
   ];
 

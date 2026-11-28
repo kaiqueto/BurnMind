@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'bm-footer',
   standalone: true,
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="bm-footer">
@@ -12,6 +14,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
           Conteúdo educativo. Não substitui diagnóstico, tratamento ou acompanhamento profissional. Em
           sofrimento intenso, procure o CVV (188) ou o SAMU (192).
         </p>
+        <p class="bm-footer__text mt-2"><a routerLink="/privacidade">Política de Privacidade</a></p>
       </div>
     </footer>
   `,

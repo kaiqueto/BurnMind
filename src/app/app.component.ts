@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { IdleLogoutService } from './core/services/idle-logout.service';
 import { FooterComponent } from './layout/components/footer/footer.component';
 import { HeaderComponent } from './layout/components/header/header.component';
 
@@ -20,4 +21,8 @@ import { HeaderComponent } from './layout/components/header/header.component';
     </div>
   `,
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    inject(IdleLogoutService).start(); // encerra a sessão após 15 min sem interação
+  }
+}
