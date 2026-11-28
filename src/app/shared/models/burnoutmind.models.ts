@@ -32,7 +32,7 @@ export const IMPACT_LABEL: Record<ImpactAnswer, string> = {
 export type IsoDate = string;
 export type IsoDateTime = string;
 
-export interface User { id: string; name: string; }
+export interface User { id: string; name: string; email?: string; }
 
 export interface DailyCheckIn {
   id: string;

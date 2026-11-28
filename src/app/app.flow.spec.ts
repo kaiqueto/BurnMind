@@ -3,8 +3,11 @@ import { Router } from '@angular/router';
 import { vi } from 'vitest';
 import { AppComponent } from './app.component';
 import { appConfig } from './app.config';
+import { AuthService } from './core/services/auth.service';
 import { ConsentService } from './core/services/consent.service';
+import { KDF_ITERATIONS } from './core/services/crypto.service';
 import { CHAT_REPLY_DELAY_MS } from './features/chat/services/chat.service';
+import { ensureWebCrypto } from './testing/webcrypto';
 
 /**
  * Integração do app inteiro (rotas reais, guard, shell, serviços reais com localStorage).
@@ -14,12 +17,28 @@ describe('Fluxos do app (rotas reais)', () => {
   // Partida a frio: o Vite compila cada página lazy no primeiro acesso e passa dos 5 s padrão.
   vi.setConfig({ testTimeout: 30_000 });
 
-  async function boot() {
+  beforeAll(ensureWebCrypto);
+
+  /** `login: false` simula quem ainda não entrou. Por padrão a conta de teste já está logada. */
+  async function boot({ login = true } = {}) {
     localStorage.clear();
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [...appConfig.providers, { provide: CHAT_REPLY_DELAY_MS, useValue: 0 }],
+      providers: [
+        ...appConfig.providers,
+        { provide: CHAT_REPLY_DELAY_MS, useValue: 0 },
+        { provide: KDF_ITERATIONS, useValue: 1000 }, // PBKDF2 rápido nos testes
+      ],
     });
+    if (login) {
+      const result = await TestBed.inject(AuthService).register({
+        name: 'Maria Silva',
+        email: 'maria@ex.com',
+        password: 'senha-segura-1',
+      });
+      expect(result.ok).toBe(true);
+    }
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
     const el = fixture.nativeElement as HTMLElement;
@@ -44,6 +63,33 @@ describe('Fluxos do app (rotas reais)', () => {
     const active = () => el.querySelector('.bm-header__nav-link--active')?.textContent?.trim();
     return { fixture, router, el, go, waitUrl, submit, pick, active };
   }
+
+  it('sem login, a raiz e as rotas protegidas levam a /entrar (com returnUrl)', async () => {
+    const { router, go } = await boot({ login: false });
+    await go('/');
+    expect(router.url).toBe('/entrar');
+    await go('/check-in');
+    expect(router.url).toBe('/entrar?returnUrl=%2Fcheck-in');
+    await go('/chat');
+    expect(router.url).toBe('/entrar?returnUrl=%2Fchat');
+  });
+
+  it('rotas públicas (sobre, privacidade, cadastro) abrem sem login', async () => {
+    const { router, go } = await boot({ login: false });
+    for (const url of ['/sobre', '/privacidade', '/cadastro']) {
+      await go(url);
+      expect(router.url).toBe(url);
+    }
+  });
+
+  it('logado, /entrar leva à Home e o cabeçalho mostra o nome e "Sair"', async () => {
+    const { el, router, go } = await boot();
+    TestBed.inject(ConsentService).give();
+    await go('/entrar');
+    expect(router.url).toBe('/home');
+    expect(el.querySelector('bm-header')?.textContent).toContain('Sair');
+    expect(el.querySelector('h1')?.textContent).toContain('Olá, Maria');
+  });
 
   it('primeiro acesso → consentimento → 3 perguntas → resultado (atenção moderada)', async () => {
     const { el, router, go, waitUrl, submit, pick, active } = await boot();
@@ -137,8 +183,9 @@ describe('Fluxos do app (rotas reais)', () => {
     });
   });
 
-  it('rota desconhecida cai na Home', async () => {
+  it('rota desconhecida cai na Home (com consentimento)', async () => {
     const { router, go } = await boot();
+    TestBed.inject(ConsentService).give();
     await go('/nao-existe');
     expect(router.url).toBe('/home');
   });

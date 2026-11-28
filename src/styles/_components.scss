@@ -83,7 +83,8 @@ a.bm-eyebrow:hover { text-decoration: underline; }
     @include media-breakpoint-up(md) { padding: $bm-space-2 0; border-radius: 0; border-bottom: 2px solid transparent;
       &--active { background: transparent; border-bottom-color: $bm-color-brand; } } }
   &__user { display: none; align-items: center; gap: $bm-space-2; font-weight: $bm-fw-bold; min-width: 8rem; justify-content: flex-end;
-    @include media-breakpoint-up(lg) { display: flex; } } }
+    @include media-breakpoint-up(lg) { display: flex; } }
+  &__actions { display: flex; align-items: center; justify-content: flex-end; gap: $bm-space-3; } }
 .bm-header__home { display: inline-flex; text-decoration: none; color: inherit; }
 .bm-brand { display: inline-flex; align-items: center; gap: $bm-space-2; text-decoration: none; color: $bm-color-ink;
   &__logo { width: 2.5rem; height: 2.5rem; flex: none; }

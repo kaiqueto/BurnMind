@@ -19,11 +19,15 @@ export class QuestionnaireService {
   private readonly _answers = signal<Partial<QuestionnaireAnswers>>(
     this.storage.get<Partial<QuestionnaireAnswers>>('draft') ?? {},
   );
-  private readonly _submissions = signal<QuestionnaireSubmission[]>(
-    this.storage.get<QuestionnaireSubmission[]>('submissions') ?? [],
-  );
+  private readonly _submissions = signal<QuestionnaireSubmission[]>(this.loadSubmissions());
+
+  private loadSubmissions(): QuestionnaireSubmission[] {
+    const list = this.storage.get<QuestionnaireSubmission[]>('submissions');
+    return Array.isArray(list) ? list : [];
+  }
 
   readonly answers = this._answers.asReadonly();
+  readonly submissions = this._submissions.asReadonly();
   /** Envio mais recente (base da tela de Resultados). */
   readonly latest = computed(() => this._submissions().at(-1) ?? null);
 

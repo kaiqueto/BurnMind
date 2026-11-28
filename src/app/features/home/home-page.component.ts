@@ -89,6 +89,6 @@ export class HomePageComponent {
   protected readonly today = formatLongDate(this.now);
   protected readonly tip = tipForDate(this.now);
   protected readonly firstStep = FIRST_STEP_URL;
-  protected readonly name = computed(() => this.user.user().name);
+  protected readonly name = computed(() => this.user.user().name.split(' ')[0]);
   protected readonly checkedInToday = computed(() => this.checkIns.today() !== null);
 }

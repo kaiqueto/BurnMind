@@ -19,7 +19,8 @@ export class LocalStorageCheckInRepository extends CheckInRepository {
   private readonly key = 'checkins';
 
   async list(): Promise<DailyCheckIn[]> {
-    return this.storage.get<DailyCheckIn[]>(this.key) ?? [];
+    const list = this.storage.get<DailyCheckIn[]>(this.key);
+    return Array.isArray(list) ? list : [];
   }
 
   async getByDate(date: IsoDate): Promise<DailyCheckIn | null> {
