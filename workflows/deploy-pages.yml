@@ -15,9 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Endereço sem domínio próprio: https://kaiqueto.github.io/burnmind/
-  # Se um dia usar domínio próprio (ex.: burnmind.com.br), troque para "/".
-  BASE_HREF: /burnmind/
+  # Endereço sem domínio próprio: https://kaiqueto.github.io/BurnMind/
+  # Se um dia usar domínio próprio (ex.: BurnMind.com.br), troque para "/".
+  BASE_HREF: /BurnMind/
 
 jobs:
   build:
