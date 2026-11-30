@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import axe from 'axe-core';
 import { ConsentService } from './core/services/consent.service';
 import { AboutPageComponent } from './features/about/about-page.component';
+import { IntroPageComponent } from './features/intro/intro-page.component';
 import { LoginPageComponent } from './features/auth/login-page.component';
 import { RegisterPageComponent } from './features/auth/register-page.component';
 import { CalendarPageComponent } from './features/calendar/calendar-page.component';
@@ -84,8 +85,13 @@ describe('Acessibilidade (axe-core)', () => {
     ['Perfis · modal', ProfileDetailModalComponent, { slug: 'overload-recovery' }, answerQuestionnaire],
     ['Doenças', EducationLibraryPageComponent],
     ['Doenças · modal', TopicDetailModalComponent, { slug: 'burnout' }],
+    ['Doenças · modal (ansiedade)', TopicDetailModalComponent, { slug: 'anxiety' }],
+    ['Doenças · modal (depressão)', TopicDetailModalComponent, { slug: 'depression' }],
+    ['Doenças · modal (estresse)', TopicDetailModalComponent, { slug: 'chronic-stress' }],
+    ['Doenças · modal (sono)', TopicDetailModalComponent, { slug: 'sleep-difficulties' }],
     ['Chat', ChatPageComponent],
     ['Assistência próxima', NearbyCarePageComponent],
+    ['Apresentação', IntroPageComponent],
     ['Entrar', LoginPageComponent],
     ['Criar conta', RegisterPageComponent],
     ['Política de Privacidade', PrivacyPageComponent],

@@ -53,6 +53,7 @@ import { DisclaimerComponent } from '../../shared/components/disclaimer/disclaim
               </button>
             </form>
             <p class="small mt-3 mb-0">Ainda não tem conta? <a routerLink="/cadastro" class="fw-bold">Criar conta</a></p>
+            <p class="small mt-2 mb-0"><a routerLink="/inicio">Conhecer o BurnoutMind</a></p>
           </bm-card>
 
           <bm-disclaimer class="mt-3">

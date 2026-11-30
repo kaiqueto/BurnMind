@@ -28,12 +28,12 @@ describe('Biblioteca educativa', () => {
       expect(el.textContent).toContain('Burnout é um fenômeno ocupacional');
     });
 
-    it('só o Burnout é link; os outros mostram "Conteúdo em breve"', async () => {
+    it('os 5 temas têm conteúdo e são links para o modal', async () => {
       const { el } = await setup();
-      expect(el.querySelectorAll('a.bm-topic-card').length).toBe(1);
-      expect(el.querySelector('a.bm-topic-card')?.getAttribute('href')).toBe('/doencas/burnout');
-      expect(el.querySelectorAll('.bm-topic-card--soon').length).toBe(4);
-      expect(el.textContent).toContain('Conteúdo em breve');
+      const hrefs = Array.from(el.querySelectorAll('a.bm-topic-card')).map((a) => a.getAttribute('href'));
+      expect(hrefs).toEqual(['/doencas/burnout', '/doencas/anxiety', '/doencas/depression', '/doencas/chronic-stress', '/doencas/sleep-difficulties']);
+      expect(el.querySelectorAll('.bm-topic-card--soon').length).toBe(0);
+      expect(el.textContent).not.toContain('Conteúdo em breve');
     });
 
     it('filtra por busca sem acento e mostra mensagem quando não acha', async () => {
@@ -76,8 +76,20 @@ describe('Biblioteca educativa', () => {
       await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/doencas'));
     });
 
-    it('tema sem conteúdo ou inexistente volta para a lista', async () => {
-      const a = await open('anxiety');
+    it.each([
+      ['anxiety', 'Entendendo a ansiedade', 6],
+      ['depression', 'Entendendo a depressão', 6],
+      ['chronic-stress', 'Entendendo o estresse crônico', 5],
+      ['sleep-difficulties', 'Entendendo as dificuldades de sono', 4],
+    ])('abre o conteúdo de %s', async (slug, title, signs) => {
+      const { el } = await open(slug);
+      expect(el.querySelector('#topic-title')?.textContent).toContain(title);
+      expect(el.querySelectorAll('ul li').length).toBe(signs);
+      expect(el.querySelector('bm-disclaimer')).toBeTruthy();
+    });
+
+    it('tema inexistente volta para a lista', async () => {
+      const a = await open('nao-existe');
       await vi.waitFor(() => expect(a.navigate).toHaveBeenCalledWith('/doencas'));
       expect(a.el.querySelector('dialog')).toBeNull();
     });

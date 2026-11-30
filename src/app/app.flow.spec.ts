@@ -64,19 +64,35 @@ describe('Fluxos do app (rotas reais)', () => {
     return { fixture, router, el, go, waitUrl, submit, pick, active };
   }
 
-  it('sem login, a raiz e as rotas protegidas levam a /entrar (com returnUrl)', async () => {
+  it('sem login, a raiz leva à apresentação e as rotas protegidas levam a /entrar (com returnUrl)', async () => {
     const { router, go } = await boot({ login: false });
     await go('/');
-    expect(router.url).toBe('/entrar');
+    expect(router.url).toBe('/inicio');
     await go('/check-in');
     expect(router.url).toBe('/entrar?returnUrl=%2Fcheck-in');
     await go('/chat');
     expect(router.url).toBe('/entrar?returnUrl=%2Fchat');
   });
 
+  it('a apresentação tem os atalhos para entrar e criar conta', async () => {
+    const { el, router, go } = await boot({ login: false });
+    await go('/inicio');
+    expect(el.querySelector('h1')?.textContent).toContain('Cuidar começa por entender');
+    const hrefs = Array.from(el.querySelectorAll('main a.btn')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/entrar');
+    expect(hrefs).toContain('/cadastro');
+    expect(router.url).toBe('/inicio');
+  });
+
+  it('logado, /inicio leva à Home', async () => {
+    const { router, go } = await boot();
+    await go('/inicio');
+    expect(router.url).toBe('/home');
+  });
+
   it('rotas públicas (sobre, privacidade, cadastro) abrem sem login', async () => {
     const { router, go } = await boot({ login: false });
-    for (const url of ['/sobre', '/privacidade', '/cadastro']) {
+    for (const url of ['/inicio', '/sobre', '/privacidade', '/cadastro']) {
       await go(url);
       expect(router.url).toBe(url);
     }
@@ -156,11 +172,13 @@ describe('Fluxos do app (rotas reais)', () => {
     expect(router.url).toBe('/perfis');
   });
 
-  it('modal de tema: só o Burnout abre; um tema sem conteúdo volta à lista', async () => {
+  it('modal de tema: abre um tema com conteúdo; um tema inexistente volta à lista', async () => {
     const { el, router, go } = await boot();
     await go('/doencas/burnout');
     await vi.waitFor(() => expect(el.querySelector('#topic-title')?.textContent).toContain('Entendendo o burnout'));
     await go('/doencas/anxiety');
+    await vi.waitFor(() => expect(el.querySelector('#topic-title')?.textContent).toContain('Entendendo a ansiedade'));
+    await go('/doencas/nao-existe');
     await vi.waitFor(() => expect(router.url).toBe('/doencas'));
   });
 

@@ -16,7 +16,7 @@ import { NAV_ITEMS, NavItem, isNavActive } from '../../nav-items';
   template: `
     <header class="bm-header">
       <div class="bm-header__inner">
-        <a class="bm-header__home" routerLink="/home" aria-label="BurnoutMind, ir para a Home"><bm-brand /></a>
+        <a class="bm-header__home" [routerLink]="authenticated() ? '/home' : '/inicio'" [attr.aria-label]="authenticated() ? 'BurnoutMind, ir para a Home' : 'BurnoutMind, ir para a apresentação'"><bm-brand /></a>
 
         @if (authenticated()) {
           <nav class="bm-header__nav" aria-label="Principal">
