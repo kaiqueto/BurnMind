@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CVV, OUVSUS, SAMU } from '../../core/content/emergency-contacts.data';
 import { PageHeaderComponent } from '../../layout/components/page-header/page-header.component';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { DisclaimerComponent } from '../../shared/components/disclaimer/disclaimer.component';
@@ -41,10 +42,11 @@ import { RegionService } from './services/region.service';
       <bm-card tone="brand-soft" class="mb-4">
         <h2 class="bm-card-title">Em situação de risco imediato</h2>
         <p class="mb-2">
-          Ligue para o <strong>SAMU: 192</strong> ou procure o pronto-atendimento mais próximo. Para conversar
-          agora, o <strong>CVV atende pelo 188</strong>, gratuito e 24 horas.
+          Ligue para o <strong>{{ samu.name }}: {{ samu.number }}</strong> ou procure uma UPA, um pronto-socorro ou um hospital. Para conversar agora, o
+          <strong>{{ cvv.name }} atende pelo {{ cvv.number }}</strong>, gratuito e 24 horas, ou pelo
+          <a [href]="cvvChat.url" target="_blank" rel="noopener noreferrer">{{ cvvChat.label }}<span class="visually-hidden"> (abre em nova aba)</span></a>.
         </p>
-        <p class="mb-0 small">Para informações sobre serviços do SUS: Disque Saúde 136.</p>
+        <p class="mb-0 small">{{ ouvsus.name }}: {{ ouvsus.number }}.</p>
       </bm-card>
 
       <bm-disclaimer>
@@ -57,4 +59,8 @@ import { RegionService } from './services/region.service';
 export class NearbyCarePageComponent {
   protected readonly regionService = inject(RegionService);
   protected readonly services = CARE_SERVICES;
+  protected readonly samu = SAMU;
+  protected readonly cvv = CVV;
+  protected readonly cvvChat = CVV.channels![0];
+  protected readonly ouvsus = OUVSUS;
 }
