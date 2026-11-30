@@ -6,8 +6,8 @@ import { entrarComConsentimento } from './auth';
  * Aqui o contraste de cor e o tamanho dos alvos SÃO verificados (navegador real),
  * o que o jsdom não consegue. Rode também com leitor de tela (NVDA/VoiceOver) antes de publicar.
  */
-const publicas = ['/entrar', '/cadastro', '/sobre', '/privacidade'];
-const paginas = ['/boas-vindas', '/home', '/check-in', '/formulario/exaustao', '/resultados', '/calendario', '/calendario/insights', '/perfis', '/perfis/overload-recovery', '/doencas', '/doencas/burnout', '/chat', '/resultados/assistencia-proxima', '/meus-dados'];
+const publicas = ['/inicio', '/entrar', '/cadastro', '/sobre', '/privacidade'];
+const paginas = ['/boas-vindas', '/home', '/check-in', '/formulario/exaustao', '/resultados', '/calendario', '/calendario/insights', '/perfis', '/perfis/overload-recovery', '/doencas', '/doencas/burnout', '/doencas/anxiety', '/doencas/depression', '/doencas/chronic-stress', '/doencas/sleep-difficulties', '/chat', '/resultados/assistencia-proxima', '/meus-dados'];
 
 for (const rota of publicas) {
   test(`sem violações WCAG 2.2 AA (pública): ${rota}`, async ({ page }) => {

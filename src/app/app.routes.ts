@@ -7,22 +7,28 @@ import { ConsentService } from './core/services/consent.service';
 
 /**
  * Rotas do BurnoutMind.
- * Públicas: entrar, cadastro, sobre, privacidade.
+ * Públicas: inicio (apresentação), entrar, cadastro, sobre, privacidade.
  * Protegidas (exigem login): home, boas-vindas, check-in, formulario/:step, resultados (+ assistencia-proxima),
  * calendario, calendario/insights, perfis (+ modal /perfis/:slug), doencas (+ modal /doencas/:slug), chat, meus-dados.
  */
 export const routes: Routes = [
-  // Sem login → entrar. Logado sem consentimento → boas-vindas; com consentimento → home.
+  // Sem login → inicio (apresentação do serviço). Logado sem consentimento → boas-vindas; com consentimento → home.
   {
     path: '',
     pathMatch: 'full',
     redirectTo: () => {
-      if (!inject(AuthService).isAuthenticated()) return 'entrar';
+      if (!inject(AuthService).isAuthenticated()) return 'inicio';
       return inject(ConsentService).hasConsent() ? 'home' : 'boas-vindas';
     },
   },
 
   // ---------- Públicas ----------
+  {
+    path: 'inicio',
+    title: 'Conheça o BurnoutMind',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/intro/intro-page.component').then((m) => m.IntroPageComponent),
+  },
   {
     path: 'entrar',
     title: 'Entrar · BurnoutMind',
