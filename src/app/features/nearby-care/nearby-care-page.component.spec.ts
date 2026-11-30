@@ -11,7 +11,8 @@ describe('NearbyCarePageComponent', () => {
     fixture.detectChanges();
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
-  const links = (el: HTMLElement) => Array.from(el.querySelectorAll<HTMLAnchorElement>('a[target=_blank]'));
+  // Só os links dos cartões de serviço (o bloco de risco imediato também tem um link externo: o chat do CVV).
+  const links = (el: HTMLElement) => Array.from(el.querySelectorAll<HTMLAnchorElement>('bm-service-card a[target=_blank]'));
 
   it('mostra UBS e CAPS, o aviso legal e o bloco de risco imediato com SAMU e CVV', async () => {
     const { el } = await setup();
@@ -19,6 +20,8 @@ describe('NearbyCarePageComponent', () => {
     expect(el.textContent).toContain('não indicam um local específico');
     expect(el.textContent).toContain('SAMU: 192');
     expect(el.textContent).toContain('188');
+    expect(el.textContent).toContain('UPA');
+    expect(el.querySelector<HTMLAnchorElement>('a[href="https://cvv.org.br/chat"]')?.rel).toContain('noopener');
     expect(el.textContent).toContain('não acessa a sua localização');
   });
 
